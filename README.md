@@ -40,8 +40,14 @@
 ### Dashboard Overview
 ![BugTrack Dashboard](docs/screenshots/dashboard.png)
 
+### All Bugs — Table View
+![BugTrack All Bugs Table](docs/screenshots/all-bugs-table.png)
+
 ### All Bugs — Kanban Board View
 ![BugTrack Kanban Board](docs/screenshots/kanban-board.png)
+
+### Bug Detail Drawer
+![Bug Detail Drawer](docs/screenshots/bug-detail-drawer.png)
 
 ### Report a Bug Modal
 ![Report a Bug Modal](docs/screenshots/report-bug-modal.png)
@@ -51,6 +57,9 @@
 
 ### System Health & API Reference
 ![BugTrack System Health](docs/screenshots/system-health.png)
+
+### Mobile Responsive Layout
+<img src="docs/screenshots/mobile-dashboard.png" alt="BugTrack Mobile Dashboard" width="320" />
 
 ---
 

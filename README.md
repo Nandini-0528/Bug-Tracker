@@ -35,6 +35,25 @@
 
 ---
 
+## Screenshots
+
+### Dashboard Overview
+![BugTrack Dashboard](docs/screenshots/dashboard.png)
+
+### All Bugs — Kanban Board View
+![BugTrack Kanban Board](docs/screenshots/kanban-board.png)
+
+### Report a Bug Modal
+![Report a Bug Modal](docs/screenshots/report-bug-modal.png)
+
+### Analytics & Insights
+![BugTrack Analytics](docs/screenshots/analytics.png)
+
+### System Health & API Reference
+![BugTrack System Health](docs/screenshots/system-health.png)
+
+---
+
 ## Project Structure
 
 ```text
@@ -227,6 +246,34 @@ npm run build
 - `/` — Focus the global search bar
 - `N` — Open the **Report a Bug** modal
 - `Esc` — Close any open modal or detail drawer
+
+---
+
+## Known Limitations
+
+- **No user authentication or role-based access control** — Reporter names are entered freely per bug report to keep the workflow simple for this assessment.
+- **No file/image attachment uploads** — Bug reports store structured text fields (title, description, priority, status, module, reporter) in MongoDB.
+- **Single-workspace model** — All bugs belong to one shared project workspace rather than multiple teams or projects.
+- **Manual/scripted API verification** — Core CRUD, validation, search, and UI flows were tested with automated verification scripts and browser QA, without a formal Jest/Vitest test suite committed yet.
+
+---
+
+## AI Development Experience (Code0)
+
+> **Note:** Replace the placeholders below with the 3–5 real tasks you completed using the **Code0 VS Code Extension** (`frigga.code0`) before final submission.
+
+1. **[Task 1 Title]**
+   - **How Code0 helped:** _Describe the assistance you requested._
+   - **What I independently verified:** _Describe how you tested/checked the output._
+   - **Final outcome:** _Describe what changed in the project._
+2. **[Task 2 Title]**
+   - **How Code0 helped:** _..._
+   - **What I independently verified:** _..._
+   - **Final outcome:** _..._
+3. **[Task 3 Title]**
+   - **How Code0 helped:** _..._
+   - **What I independently verified:** _..._
+   - **Final outcome:** _..._
 
 ---
 

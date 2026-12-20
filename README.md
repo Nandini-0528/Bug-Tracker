@@ -232,15 +232,36 @@ npm run build
 
 ## Troubleshooting
 
-| Issue | Likely Cause | Fix |
-| :--- | :--- | :--- |
-| **"Backend server is not reachable"** | Express API is not running on port `5000`, or the Vite proxy target does not match. | Start the backend from `backend/` with `npm run dev` and confirm `http://localhost:5000/api/health` responds. |
-| **"MongoDB database connection required" / `DB_DISCONNECTED`** | MongoDB service is stopped, not installed, or `MONGO_URI` is missing/invalid. | Make sure `backend/.env` exists (`Copy-Item backend\.env.example backend\.env`). For local MongoDB run `Get-Service MongoDB` / `Start-Service MongoDB`. For Atlas, verify your username, password (URL-encode special characters like `@`, `#`, `%`), and IP allowlist under **Network Access**. |
-| **Port already in use (`EADDRINUSE`)** | Another process is already using port `5000` (backend) or `5173` (frontend). | Stop the existing process, or change `PORT=5001` in `backend/.env` and update `target` inside `frontend/vite.config.js` to `http://localhost:5001`. |
-| **CORS error in browser console** | Frontend origin does not match `CLIENT_ORIGIN` in `backend/.env`. | Set `CLIENT_ORIGIN` to the exact URL shown by Vite (e.g., `http://localhost:5173` or `http://localhost:5174` if `5173` was busy) and restart the backend. |
-| **PowerShell script execution error (`npm.ps1 cannot be loaded`)** | Windows PowerShell execution policy blocks `.ps1` shims. | Run `npm.cmd run dev` instead of `npm run dev`, or run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`. |
-| **Duplicate or stale sample data** | Running `npm run seed` on an already populated database. | By design, `npm run seed` skips when bugs already exist. To wipe and re-seed the 10 sample tickets, run `npm run seed -- --reset`. |
-| **Changes in `.env` not taking effect** | Running server cached old environment variables. | Stop the backend (`Ctrl+C`) and restart it with `npm run dev`. |
+### "Backend server is not reachable"
+- **Cause:** The Express API is not running on port `5000`, or the Vite proxy target does not match.
+- **Fix:** Start the backend from `backend/` with `npm run dev` and confirm `http://localhost:5000/api/health` responds.
+
+### "MongoDB database connection required" / `DB_DISCONNECTED`
+- **Cause:** MongoDB service is stopped, not installed, or `MONGO_URI` is missing/invalid.
+- **Fix:**
+  - Make sure `backend/.env` exists (`Copy-Item backend\.env.example backend\.env`).
+  - **Local MongoDB:** Run `Get-Service MongoDB`, then `Start-Service MongoDB` if stopped.
+  - **MongoDB Atlas:** Verify username, password (URL-encode special characters like `@`, `#`, `%`), and your IP allowlist under **Network Access**.
+
+### Port already in use (`EADDRINUSE`)
+- **Cause:** Another process is already using port `5000` (backend) or `5173` (frontend).
+- **Fix:** Stop the existing process, or change `PORT=5001` in `backend/.env` and update `target` inside `frontend/vite.config.js` to `http://localhost:5001`.
+
+### CORS error in browser console
+- **Cause:** Frontend origin does not match `CLIENT_ORIGIN` in `backend/.env`.
+- **Fix:** Set `CLIENT_ORIGIN` to the exact URL shown by Vite (e.g., `http://localhost:5173` or `http://localhost:5174`) and restart the backend.
+
+### PowerShell script execution error (`npm.ps1 cannot be loaded`)
+- **Cause:** Windows PowerShell execution policy blocks `.ps1` shims.
+- **Fix:** Run `npm.cmd run dev` instead of `npm run dev`, or run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
+
+### Duplicate or stale sample data
+- **Cause:** `npm run seed` skips inserting when bugs already exist.
+- **Fix:** To wipe and re-seed the 10 sample tickets, run `npm run seed -- --reset`.
+
+### Changes in `.env` not taking effect
+- **Cause:** The running server cached previous environment variables.
+- **Fix:** Stop the backend (`Ctrl+C`) and restart it with `npm run dev`.
 
 ### Quick Verification Commands (PowerShell)
 
@@ -249,5 +270,6 @@ npm run build
 Invoke-RestMethod http://localhost:5000/api/health
 
 # Check what is using port 5000 or 5173
-Get-NetTCPConnection -LocalPort 5000,5173 -ErrorAction SilentlyContinue | Select-Object LocalPort, State, OwningProcess
+Get-NetTCPConnection -LocalPort 5000,5173 -ErrorAction SilentlyContinue |
+  Select-Object LocalPort, State, OwningProcess
 ```

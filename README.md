@@ -38,13 +38,12 @@
 ## Project Structure
 
 ```text
-bugtrack-mern/
+Bug-Tracker/
 ├── README.md
 ├── .gitignore
 ├── backend/
 │   ├── package.json
-│   ├── .env.example
-│   ├── .env
+│   ├── .env.example               # Copy to .env before running
 │   └── src/
 │       ├── server.js              # Entry point: loads env, connects MongoDB, starts Express
 │       ├── app.js                 # Express app (Helmet, CORS, JSON parser, routes, errors)
@@ -150,14 +149,22 @@ bugtrack-mern/
 
 Open **Windows Terminal** or **PowerShell**.
 
-### 1. Configure & Start the Backend (`backend/`)
+### 1. Clone the Repository
 
 ```powershell
-cd C:\Users\dhira\.gemini\antigravity\scratch\bugtrack-mern\backend
-npm install
+git clone https://github.com/Nandini-0528/Bug-Tracker.git
+cd Bug-Tracker
 ```
 
-Check `backend/.env` (created automatically from `.env.example`):
+### 2. Configure & Start the Backend (`backend/`)
+
+```powershell
+cd backend
+npm install
+Copy-Item .env.example .env
+```
+
+Review `backend/.env` (excluded from Git via `.gitignore`):
 
 ```env
 PORT=5000
@@ -187,12 +194,12 @@ You should see:
 [DB] MongoDB connected: 127.0.0.1/bugtrack
 ```
 
-### 2. Install & Start the Frontend (`frontend/`)
+### 3. Install & Start the Frontend (`frontend/`)
 
-Open a **second** PowerShell tab/window and run:
+Open a **second** PowerShell tab/window from the project root and run:
 
 ```powershell
-cd C:\Users\dhira\.gemini\antigravity\scratch\bugtrack-mern\frontend
+cd frontend
 npm install
 npm run dev
 ```
@@ -204,12 +211,12 @@ http://localhost:5173
 
 Open `http://localhost:5173` in your browser (Chrome, Edge, or Firefox). Vite automatically proxies all `/api/*` requests to `http://localhost:5000`.
 
-### 3. Production Build (Optional Verification)
+### 4. Production Build (Optional Verification)
 
 To build an optimized production bundle of the React frontend:
 
 ```powershell
-cd C:\Users\dhira\.gemini\antigravity\scratch\bugtrack-mern\frontend
+cd frontend
 npm run build
 ```
 
@@ -225,9 +232,22 @@ npm run build
 
 ## Troubleshooting
 
-- **"Backend server is not reachable"**
-  - Confirm the backend terminal is running `npm run dev` without errors and listening on port `5000`.
-- **"MongoDB database connection required" / `DB_DISCONNECTED`**
-  - Verify the MongoDB Windows service is running (`Get-Service MongoDB`), or double-check your Atlas username, password, and IP whitelist in `backend/.env`.
-- **Port already in use (`EADDRINUSE`)**
-  - Change `PORT=5001` in `backend/.env` and update the proxy target inside `frontend/vite.config.js` accordingly.
+| Issue | Likely Cause | Fix |
+| :--- | :--- | :--- |
+| **"Backend server is not reachable"** | Express API is not running on port `5000`, or the Vite proxy target does not match. | Start the backend from `backend/` with `npm run dev` and confirm `http://localhost:5000/api/health` responds. |
+| **"MongoDB database connection required" / `DB_DISCONNECTED`** | MongoDB service is stopped, not installed, or `MONGO_URI` is missing/invalid. | Make sure `backend/.env` exists (`Copy-Item backend\.env.example backend\.env`). For local MongoDB run `Get-Service MongoDB` / `Start-Service MongoDB`. For Atlas, verify your username, password (URL-encode special characters like `@`, `#`, `%`), and IP allowlist under **Network Access**. |
+| **Port already in use (`EADDRINUSE`)** | Another process is already using port `5000` (backend) or `5173` (frontend). | Stop the existing process, or change `PORT=5001` in `backend/.env` and update `target` inside `frontend/vite.config.js` to `http://localhost:5001`. |
+| **CORS error in browser console** | Frontend origin does not match `CLIENT_ORIGIN` in `backend/.env`. | Set `CLIENT_ORIGIN` to the exact URL shown by Vite (e.g., `http://localhost:5173` or `http://localhost:5174` if `5173` was busy) and restart the backend. |
+| **PowerShell script execution error (`npm.ps1 cannot be loaded`)** | Windows PowerShell execution policy blocks `.ps1` shims. | Run `npm.cmd run dev` instead of `npm run dev`, or run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`. |
+| **Duplicate or stale sample data** | Running `npm run seed` on an already populated database. | By design, `npm run seed` skips when bugs already exist. To wipe and re-seed the 10 sample tickets, run `npm run seed -- --reset`. |
+| **Changes in `.env` not taking effect** | Running server cached old environment variables. | Stop the backend (`Ctrl+C`) and restart it with `npm run dev`. |
+
+### Quick Verification Commands (PowerShell)
+
+```powershell
+# Check API & MongoDB health directly
+Invoke-RestMethod http://localhost:5000/api/health
+
+# Check what is using port 5000 or 5173
+Get-NetTCPConnection -LocalPort 5000,5173 -ErrorAction SilentlyContinue | Select-Object LocalPort, State, OwningProcess
+```

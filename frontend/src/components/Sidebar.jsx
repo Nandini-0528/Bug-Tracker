@@ -10,6 +10,7 @@ import {
   Plus,
   X,
 } from 'lucide-react';
+import InstallAppButton from './InstallAppButton';
 
 function BrandMark() {
   return (
@@ -225,6 +226,7 @@ export default function Sidebar({
 
       {/* Live System Status Footer */}
       <div className="p-4 border-t border-slate-800/80 bg-slate-950/40">
+        <InstallAppButton />
         <button
           type="button"
           onClick={() => {
